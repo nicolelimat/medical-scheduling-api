@@ -16,14 +16,14 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
-@Configuration
-@EnableWebSecurity
-@RequiredArgsConstructor // injeta o jwtAuthFilter
 // define:
 // - quais rotas são públicas/protegidas
 // - que não existe sessão (JWT -> stateless)
 // - como as senhas são criptografadas
 // - como o login é processado
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor // injeta o jwtAuthFilter
 public class SecurityConfig {
 
     private final JwtAuthFilter jwtAuthFilter;

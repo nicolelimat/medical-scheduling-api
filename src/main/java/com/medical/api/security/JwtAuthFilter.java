@@ -14,9 +14,9 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+// roda em toda requisição HTTP (extends OncePerRequestFilter) (pega o token do header, valida, carrega o usuário e coloca no contexto de segurança)
 @Component
 @RequiredArgsConstructor
-// roda em toda requisição HTTP (extends OncePerRequestFilter) (pega o token do header, valida, carrega o usuário e coloca no contexto de segurança)
 public class JwtAuthFilter extends OncePerRequestFilter { // transforma o JWT em usuário autenticado dentro do Spring
 
     private final JwtService jwtService;
