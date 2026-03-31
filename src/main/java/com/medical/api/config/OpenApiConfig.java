@@ -1,11 +1,12 @@
 package com.medical.api.config;
 
-import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
-import io.swagger.v3.oas.annotations.security.SecurityScheme;
-import io.swagger.v3.oas.models.OpenAPI;
-import io.swagger.v3.oas.models.info.Info;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
+        import io.swagger.v3.oas.annotations.enums.SecuritySchemeType;
+        import io.swagger.v3.oas.annotations.security.SecurityScheme;
+        import io.swagger.v3.oas.models.OpenAPI;
+        import io.swagger.v3.oas.models.info.Info;
+        import io.swagger.v3.oas.models.security.SecurityRequirement;
+        import org.springframework.context.annotation.Bean;
+        import org.springframework.context.annotation.Configuration;
 
 // ensina o swagger como a api funciona, sem isso ele acha que é api pública
 @Configuration
@@ -23,6 +24,7 @@ public class OpenApiConfig {
                 .info(new Info()
                         .title("Medical Scheduling API")
                         .description("API para gerenciamento de consultas médicas")
-                        .version("1.0.0"));
+                        .version("1.0.0"))
+                .addSecurityItem(new SecurityRequirement().addList("bearerAuth")); // injeta forçadamente o token em todos os endpoints
     }
 }
