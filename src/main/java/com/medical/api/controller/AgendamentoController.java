@@ -23,13 +23,13 @@ public class AgendamentoController {
     private final AgendamentoService agendamentoService;
 
     @PostMapping
-    @PreAuthorize("hasAnyRole('PACIENTE', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_PACIENTE', 'ROLE_ADMIN')")
     public ResponseEntity<AgendamentoResponse> agendar(@RequestBody @Valid AgendamentoRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(agendamentoService.agendar(request));
     }
 
     @PatchMapping("/{id}/cancelar")
-    @PreAuthorize("hasAnyRole('PACIENTE', 'MEDICO', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_PACIENTE', 'ROLE_MEDICO', 'ROLE_ADMIN')")
     public ResponseEntity<AgendamentoResponse> cancelar(
             @PathVariable UUID id,
             @RequestBody @Valid CancelamentoRequest request) {
@@ -37,7 +37,7 @@ public class AgendamentoController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAnyRole('MEDICO', 'ADMIN')")
+    @PreAuthorize("hasAnyAuthority('ROLE_MEDICO', 'ROLE_ADMIN')")
     public ResponseEntity<List<AgendamentoResponse>> listar(
             @RequestParam(required = false) UUID medicoId,
             @RequestParam(required = false) UUID pacienteId,
